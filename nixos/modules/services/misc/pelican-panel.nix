@@ -106,6 +106,7 @@ let
     chmod -R o+rX "$WWW/public"
     chown -R pelican:pelican "$STATE"
 
+    ${getExe artisan} p:plugin:composer
     ${getExe artisan} migrate --force
     ${getExe artisan} filament:optimize
   '';
